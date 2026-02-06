@@ -32,11 +32,37 @@ The app provides protected routing, real-time task management, and a smooth user
 
 ---
 
+## 📸 Screenshots
+
+### 🔐 Login Page
+
+![Login Page Screenshot](screenshots/login.png)
+
+### 📝 Create Account Page
+
+![Create Account Page Screenshot](screenshots/create-account.png)
+
+### 📋 Todos Dashboard
+
+![Todos Page Screenshot](screenshots/todo-page.png)
+
+---
+
 ## 🌐 Live Demo
 
 🌐 **Netlify Live Demo:**  
-👉 https://your-todo-app-demo.netlify.app  
-_(Replace with your actual deployed link)_
+👉 https://angular-todo-app-firebase.netlify.app
+
+---
+
+## 🔑 Demo Login Credentials
+
+Use the following credentials to test the application:
+
+- **Email:** `abc@gmail.com`
+- **Password:** `123456`
+
+_(You can also create a new account using the signup page.)_
 
 ---
 
