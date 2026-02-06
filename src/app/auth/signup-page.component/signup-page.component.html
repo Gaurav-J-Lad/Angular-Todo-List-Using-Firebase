@@ -1,0 +1,70 @@
+<div class="container-fluid vh-100 d-flex align-items-center justify-content-center bg-light">
+  <div class="card shadow-lg border-0" style="max-width: 420px; width: 100%">
+    <div class="card-body p-4">
+      <!-- Title -->
+      <h3 class="text-center text-primary fw-bold mb-2">Create Account</h3>
+      <p class="text-center text-muted mb-4 fw-semibold">Start managing your todos</p>
+
+      <!-- FORM -->
+      <form [formGroup]="signupForm" (ngSubmit)="signup()">
+        <!-- Email -->
+        <div class="mb-3">
+          <label class="text-primary form-label fw-bold">Email</label>
+          <input
+            type="email"
+            class="form-control"
+            placeholder="Enter email"
+            formControlName="email"
+          />
+
+          @if (signupForm.controls['email'].touched && signupForm.controls['email'].invalid) {
+            <small class="text-danger"> Valid email is required </small>
+          }
+        </div>
+
+        <!-- Password -->
+        <div class="mb-3">
+          <label class="text-primary form-label fw-bold">Password</label>
+          <input
+            type="password"
+            class="form-control"
+            placeholder="Minimum 6 characters"
+            formControlName="password"
+          />
+
+          @if (signupForm.controls['password'].touched && signupForm.controls['password'].invalid) {
+            <small class="text-danger"> Password must be at least 6 characters </small>
+          }
+        </div>
+
+        <!-- Error -->
+        @if (errorMessage) {
+          <div class="alert alert-danger py-2">
+            {{ errorMessage }}
+          </div>
+        }
+
+        <!-- Submit -->
+        <div class="d-grid">
+          <button
+            class="btn btn-primary btn-lg fw-semibold"
+            type="submit"
+            [disabled]="signupForm.invalid"
+          >
+            Create Account
+          </button>
+        </div>
+      </form>
+
+      <!-- Login -->
+      <div class="text-center mt-4 mb-3">
+        <small class="fs-5">
+          Already have an account?
+          <a routerLink="/login" class="text-primary fw-semibold fs-5"> Login </a>
+        </small>
+      </div>
+    </div>
+  </div>
+</div>
+
+<router-outlet></router-outlet>

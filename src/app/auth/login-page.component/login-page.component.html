@@ -1,0 +1,73 @@
+<div
+  class="container-fluid vh-100 d-flex align-items-center justify-content-center flex-column bg-light"
+>
+  <h3 class="text-center text-primary mb-5 fw-bold fs-1">Welcome to Todo List Using Firebase</h3>
+  <div class="card shadow-lg border-0" style="max-width: 420px; width: 100%">
+    <div class="card-body p-4">
+      <!-- Title -->
+      <h3 class="text-center text-primary fw-bold mb-2">Login</h3>
+      <p class="text-center text-muted mb-4 fw-semibold">Welcome back</p>
+
+      <!-- FORM -->
+      <form [formGroup]="loginForm" (ngSubmit)="login()">
+        <!-- Email -->
+        <div class="mb-3">
+          <label class="text-primary form-label fw-bold">Email</label>
+          <input
+            type="email"
+            class="form-control"
+            placeholder="Enter email"
+            formControlName="email"
+          />
+
+          @if (loginForm.controls['email'].touched && loginForm.controls['email'].invalid) {
+            <small class="text-danger"> Valid email is required </small>
+          }
+        </div>
+
+        <!-- Password -->
+        <div class="mb-3">
+          <label class="text-primary form-label fw-bold">Password</label>
+          <input
+            type="password"
+            class="form-control"
+            placeholder="Enter password"
+            formControlName="password"
+          />
+
+          @if (loginForm.controls['password'].touched && loginForm.controls['password'].invalid) {
+            <small class="text-danger"> Password is required </small>
+          }
+        </div>
+
+        <!-- Error -->
+        @if (errorMessage) {
+          <div class="alert alert-danger py-2">
+            {{ errorMessage }}
+          </div>
+        }
+
+        <!-- Submit -->
+        <div class="d-grid">
+          <button
+            class="btn btn-primary btn-lg fw-semibold"
+            type="submit"
+            [disabled]="loginForm.invalid"
+          >
+            Login
+          </button>
+        </div>
+      </form>
+
+      <!-- Signup -->
+      <div class="text-center mt-4 mb-3">
+        <small class="fs-5">
+          Don’t have an account?
+          <a routerLink="/signup" class="ttext-primary fw-semibold fs-5"> Create one </a>
+        </small>
+      </div>
+    </div>
+  </div>
+</div>
+
+<router-outlet></router-outlet>
